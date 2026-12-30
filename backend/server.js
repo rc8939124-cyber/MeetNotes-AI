@@ -1,16 +1,16 @@
-require("dotenv").config({ path: __dirname + "/.env" });
+require("dotenv").config();
 
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const multer = require("multer");
 const { GoogleGenAI } = require("@google/genai");
-const Note = require("./Note");
+const Note = require("./note");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
 // Check environment variables
 if (!process.env.GEMINI_API_KEY) {
